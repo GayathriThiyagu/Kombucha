@@ -1,0 +1,68 @@
+/* ABOUT SECTION */
+.about {
+  display: flex;
+  align-items: stretch;
+  height: 100vh;
+  background: black;
+  color: white;
+}
+
+.about-text {
+  flex: 1;
+  padding: 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.about-text h1 {
+  font-size: 50px;
+  margin-bottom: 20px;
+  color: #f5f5f5;
+}
+
+.about-text p {
+  color: #ccc;
+  margin-bottom: 15px;
+  line-height: 1.7;
+}
+
+.about-end {
+  margin-top: 20px;
+  font-weight: bold;
+  color: white;
+}
+
+/* IMAGE */
+.about-image {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.about-image img {
+  width: 75%;
+  max-width: 450px;
+  height: auto;
+  object-fit: contain; /* no cropping */
+}
+
+/* WHY US SECTION */
+.why-us-section {
+  background: black;
+  color: white;
+  padding: 100px 80px;
+}
+
+.why-us h1 {
+  font-size: 50px;
+  margin-bottom: 20px;
+}
+
+.why-us p {
+  color: #ccc;
+  margin-bottom: 15px;
+  line-height: 1.7;
+}

@@ -1,0 +1,273 @@
+.hero {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+}
+
+.collage {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+/* BASE IMAGE STYLE */
+.img {
+  position: absolute;
+  width: 280px;
+  height: 280px; /* 🔥 force fixed box */
+
+  object-fit: cover; /* 🔥 THIS removes empty space */
+  object-position: center;
+
+  border-radius: 12px;
+
+  filter: blur(0.2px) brightness(0.4);
+  opacity: 0.9;
+
+  transition: all 0.4s ease;
+}
+
+/* HOVER EFFECT */
+.img:hover {
+  filter: blur(0px) brightness(1.2);
+  transform: scale(1.1);
+  z-index: 20;
+  opacity: 1;
+  box-shadow: 0 0 25px rgba(255, 200, 100, 0.6);
+}
+
+/* 🔥 SPREAD LAYOUT (CENTER SPACE KEPT FREE) */
+
+/* TOP AREA */
+.i1 {
+  top: 2%;
+  left: 3%;
+  transform: rotate(-4deg);
+}
+.i2 {
+  top: 5%;
+  left: 20%;
+  transform: rotate(3deg);
+}
+.i3 {
+  top: 3%;
+  left: 40%;
+  transform: rotate(-2deg);
+}
+.i4 {
+  top: 6%;
+  right: 25%;
+  transform: rotate(2deg);
+}
+.i5 {
+  top: 2%;
+  right: 5%;
+  transform: rotate(-3deg);
+}
+
+/* UPPER MID */
+.i6 {
+  top: 20%;
+  left: 5%;
+  transform: rotate(2deg);
+}
+.i7 {
+  top: 25%;
+  left: 25%;
+  transform: rotate(-3deg);
+}
+.i8 {
+  top: 22%;
+  right: 30%;
+  transform: rotate(2deg);
+}
+.i9 {
+  top: 18%;
+  right: 10%;
+  transform: rotate(-2deg);
+}
+
+/* CENTER LEFT & RIGHT (keep middle empty) */
+.i10 {
+  top: 40%;
+  left: 2%;
+  transform: rotate(3deg);
+}
+.i11 {
+  top: 45%;
+  left: 20%;
+  transform: rotate(-2deg);
+}
+
+.i12 {
+  top: 40%;
+  right: 20%;
+  transform: rotate(2deg);
+}
+.i13 {
+  top: 45%;
+  right: 5%;
+  transform: rotate(-3deg);
+}
+
+/* LOWER MID */
+.i14 {
+  top: 60%;
+  left: 10%;
+  transform: rotate(2deg);
+}
+.i15 {
+  top: 65%;
+  left: 30%;
+  transform: rotate(-2deg);
+}
+.i16 {
+  top: 60%;
+  right: 25%;
+  transform: rotate(3deg);
+}
+.i17 {
+  top: 65%;
+  right: 5%;
+  transform: rotate(-2deg);
+}
+
+/* BOTTOM */
+.i18 {
+  bottom: 5%;
+  left: 5%;
+  transform: rotate(-3deg);
+}
+.i19 {
+  bottom: 8%;
+  left: 25%;
+  transform: rotate(2deg);
+}
+.i20 {
+  bottom: 5%;
+  right: 25%;
+  transform: rotate(-2deg);
+}
+.i21 {
+  bottom: 8%;
+  right: 5%;
+  transform: rotate(3deg);
+  filter: brightness(0.1);
+}
+/* LEFT EDGE FILL */
+.i22 {
+  top: 50%;
+  left: -8%;
+}
+
+/* RIGHT EDGE FILL */
+.i23 {
+  top: 50%;
+  right: -8%;
+}
+.bell {
+  width: 300px; /* same as others */
+  height: 300px; /* force crop box */
+
+  object-fit: cover;
+  transform: scale(1.4);
+  /* 🔥 move image inside frame to hide top label */
+  object-position: center 95%;
+}
+.logo {
+  position: relative;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  width: 240px;
+  height: 200px; /* ✂️ crops bottom */
+  border-radius: 20px;
+  object-fit: cover;
+  object-position: 50% 40%; /* keeps top, cuts bottom */
+
+  z-index: 50;
+
+  /* start dim */
+  opacity: 0;
+  filter: brightness(0.4);
+
+  /* glow */
+  box-shadow:
+    0 0 20px rgba(255, 200, 100, 0.6),
+    0 0 40px rgba(255, 200, 100, 0.4),
+    0 0 60px rgba(255, 200, 100, 0.2);
+
+  /* animation */
+  animation: logoReveal 2s ease forwards;
+}
+
+@keyframes logoReveal {
+  0% {
+    opacity: 0;
+    filter: brightness(0.3);
+    transform: translate(-50%, -60%) scale(0.9);
+  }
+
+  100% {
+    opacity: 1;
+    filter: brightness(1.2);
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+.logo::after {
+  content: "";
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  background: radial-gradient(
+    circle,
+    rgba(255, 200, 100, 0.4),
+    transparent 70%
+  );
+  z-index: -1;
+}
+.i1,
+.i5,
+.i18,
+.i21 {
+  filter: blur(2px) brightness(1);
+}
+/* NAVBAR */
+.navbar {
+  position: fixed;
+  top: 20px;
+  right: 40px;
+  display: flex;
+  gap: 30px;
+  z-index: 100; /* 🔥 VERY IMPORTANT */
+}
+
+/* LINKS */
+.navbar a {
+  color: white;
+  font-weight: bold;
+  text-decoration: none;
+  font-size: 16px;
+  transition: 0.3s;
+  pointer-events: auto;
+  position: relative;
+  z-index: 101;
+}
+
+/* HOVER EFFECT */
+.navbar a:hover {
+  color: gold;
+}
+.entrance {
+  position: relative; /* ✅ change this */
+  width: 100%;
+  height: 100vh;
+  background: black;
+  overflow: hidden;
+}

@@ -1,0 +1,29 @@
+.contact {
+  background: black;
+  color: white;
+  padding: 100px 80px;
+}
+
+.contact h1 {
+  font-size: 50px;
+  margin-bottom: 40px;
+}
+
+.contact-box {
+  max-width: 600px;
+  font-size: 18px;
+  line-height: 2;
+}
+
+/* LINKS */
+.contact a {
+  color: #ccc;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+/* HOVER EFFECT */
+.contact a:hover {
+  color: gold;
+  text-shadow: 0 0 8px gold;
+}
